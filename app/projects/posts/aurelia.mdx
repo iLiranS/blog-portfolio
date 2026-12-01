@@ -1,6 +1,7 @@
 ---
 title: 'Aurelia — 3D MIDI Piano Visualizer & Practice Studio'
 publishedAt: '2026-11-25'
+updatedAt: '2026-12-01'
 summary: 'A fast, native desktop MIDI piano visualizer and practice studio built with Tauri 2, Rust, React 19, and Three.js.'
 image: '/projects/aurelia/preview.webp'
 ---
@@ -21,27 +22,27 @@ Most MIDI visualizers are either heavy browser apps with audio lag or dated desk
 
 ## 🚀 Key Features
 
-### 🎹 3D Stage & Visuals
-- **60fps Instanced Waterfall & 88-Key Piano**: WebGL rendering with custom shaders, selective bloom, hit-glow particles, and key depression physics.
-- **Note Labels & Measure Lines**: Optional pitch labels on falling notes and keys, plus instanced measure lines parsed directly from MIDI time signatures.
-- **Customizable Themes**: Personalize stage colors, hand palettes, and visual effects from the in-app Appearance & Studio popover.
+### 🎹 3D Stage, Backdrops & Visual Filters
+- ✨ **60fps Instanced Waterfall & 88-Key Piano**: WebGL rendering with selectable note styles, selective bloom, hit-glow particles, measure lines, and realistic key depression physics.
+- 🖼️ **Custom Backdrops & Adjustable Filters**: Set per-piece or stage-wide custom background images and shaders, fine-tuned with an adjustable **Ink filter** and **VFX layer controls**.
+- 🏷️ **Flexible Note Labels**: Toggle between **Scientific** (`C4`) and **Solfège** (`Do Re Mi`) pitch labels on falling notes and keys.
 
-### 🔊 Native Rust Audio & MIDI
-- **Low-Latency SoundFont Synthesis**: Powered by `cpal` and `rustysynth` with studio reverb, touch presets, and the bundled `SalamanderGrandPiano-V3-Lite.sf2` (plus custom `.sf2` import).
-- **Plug-and-Play Hardware MIDI**: Automatic USB MIDI detection via `midir` with direct Rust-to-Rust audio routing, sustain pedal (`CC64`) support, and range dimming for `25`–`88` key controllers.
-- **Offline Audio Export**: Render MIDI pieces or live recordings directly to **WAV** (`hound`) or **MP3** (`mp3lame-encoder`).
+### 🔊 Native Rust Audio & Flexible Input
+- 🎵 **Low-Latency SoundFont Synthesis**: Powered by `cpal` and `rustysynth` with bundled `SalamanderGrandPiano-V3-Lite.sf2`, custom `.sf2` import, and split song/keyboard volume controls.
+- ⌨️ **Hardware, Mouse & QWERTY Input**: Plug-and-play USB MIDI (`midir`) with direct Rust-to-Rust routing, sustain (`CC64`), range dimming for `25–88` key controllers, and a **QWERTY piano layout** with keycap hints and octave shifting.
+- 💾 **Offline Audio Export**: Render MIDI pieces or live recordings directly to **WAV** (`hound`) or **MP3** (`mp3lame-encoder`).
 
 ### 🎯 Study Mode & Practice Tools
-- **Wait-for-Input Mode**: Pauses the waterfall at the hit line until you play the expected note(s), with chord grouping, early-hit forgiveness, and auto-skipping for out-of-range notes on compact keyboards.
-- **Hand Separation & Looping**: Practice Left, Right, or Both Hands with per-track hand assignment, configurable pitch split, `0.25x–2.0x` tempo scaling, non-destructive transposition, **A–B loops**, and count-in.
+- ⏸️ **Wait-for-Input & Melody-Only Modes**: Pause the waterfall until you play the expected chord/note, or isolate the melody with optional harmony muting and auto-skipping for compact keyboards.
+- 🔁 **Hand Separation & Looping**: Practice Left, Right, or Both Hands with per-track assignment, `0.25x–2.0x` tempo scaling, non-destructive transposition, **A–B loops**, and count-in.
 
-### 🎙️ Free Play, Recording & Library
-- **Free Play & Recording Studio**: Open the stage without a MIDI file with a built-in metronome, capture live performances, and save or export recordings.
-- **Folder-Watched MIDI Library**: Persistent SQLite-backed library (`rusqlite`) with `blake3` indexing, hover audio previews, drag-and-drop importing, and customizable shortcuts (`⌘/`).
+### 🌐 Online Search, Library & Studio
+- 🔍 **Online MIDI Search**: Discover and preview pieces directly in-app with a built-in 5 MB LRU preview cache and one-click import.
+- 🎙️ **Library, Free Play & Updates**: Folder-watched SQLite library (`rusqlite` + `blake3`) with hover previews, **Free Play** with metronome and live recording, rebindable shortcuts (`⌘/`), and signed **in-app auto-updates**.
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Desktop Shell & Backend**: Tauri 2, Rust (`cpal`, `rustysynth`, `midir`, `midly`, `rusqlite`, `blake3`, `hound`, `mp3lame-encoder`)
-- **Frontend & 3D**: React 19, TypeScript, Three.js / React Three Fiber (`@react-three/fiber`, `@react-three/drei`), Zustand, Tailwind CSS, Radix UI
+- 🦀 **Desktop Shell & Backend**: Tauri 2, Rust (`cpal`, `rustysynth`, `midir`, `midly`, `rusqlite`, `blake3`, `hound`, `mp3lame-encoder`)
+- ⚛️ **Frontend & 3D**: React 19, TypeScript, Three.js / React Three Fiber (`@react-three/fiber`, `@react-three/drei`), Zustand, Tailwind CSS, Radix UI
